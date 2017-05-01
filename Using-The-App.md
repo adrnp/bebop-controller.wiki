@@ -12,7 +12,21 @@ Outline of the page:
 
 ## UI Explained ##
 
-TODO: screen shots of the different UI screens
+Here is a quick explanation of the different parts of the app UI.
+
+### Connection Screen ###
+
+[[images/screen-connect.png]]
+
+
+### Manaul Control (default view) ###
+
+[[images/screen-manual.png]]
+
+### Autonomous Control ###
+
+
+[[images/screen-auto.png]]
 
 ## Connecting to Bebop ##
 
