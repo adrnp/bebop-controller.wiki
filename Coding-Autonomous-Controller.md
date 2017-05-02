@@ -1,20 +1,20 @@
-This file will discuss the API elements that you have access to and how to go about using those elements.
-
-TODO: add image that is a pretty good overview of the structure
-
-To interact with the Bebop, you have access to the following global variable:
-
-```java
-public BebopDrone mBebopDrone;
-```
-
-For the functions you will be writing your code in, you can assume this variable has been initialized and is not `NULL`.
+This file describes the API elements that you have access to and how to go about using those elements.
 
 ## Code Structure ##
 
-TODO: this is more for those who are curious.  Add the image of the code structure to better explain when the functions they are writing code for are going to be called.
+The `AutonomousController.java` file is where you will be writing all your control code.  To give you a quick outline of how the code is structures, here is a depiction of when the various functions are called.
 
-In the `AutonomousController.java` file, there will be 2 functions that you will be writing code in:
+[[code-architecture.png]]
+
+Most importantly, we will be representing the Bebop itself with the variable `mBebopDrone`.  This is our connection to the drone and will be how we can command the Bebop and get state information from the Bebop.  For the functions you will be writing your code in, you can assume this variable has been initialized and is not `NULL`.
+
+When the start mission button is pressed, the code will trigger a call to `initialize()` and then will call `controlDrone()` to send the first command to the drone.
+
+For the rest of the time the mission is running, every time the Bebop alerts the App that it has completed the last command, `controlDrone()` will be called.
+
+Once either the mission is finished or you stop the mission, the loop breaks and `controlDrone()` will no longer be called.
+
+All of this is taken care of behind the scenes, so all you will have to do is populate the 2 functions:
 
  - initialize()
  - controlDrone()
@@ -109,12 +109,22 @@ If `isLanded` is `true`, then the Bebop is on the ground, otherwise, the Bebop i
 
 
 
-
 ## Control API ##
 
 There are two main controls that you will be using to interact with the Bebop: flip and relative motion.  Below is a description of each of the APIs and code snippets for how to use them.
 
-TODO: add image of a reminder on frames of reference
+### Frames of Reference ###
+
+Just as quick reminder, remember there are 2 different frames of reference we will be working with:
+
+ - **world frame:** the North, East, Down frame fixed such that North points due North (0 degrees) and East points due East (90 degrees)
+ - **body frame:** the frame fixed to the body of the Bebop such that x points forward, y points out the right side and z points down.
+
+Visually, here is a quick drawing of what the NE and xy frames can look like.
+
+[[frames.png]]
+
+
 
 ### Flip ###
 
@@ -124,12 +134,12 @@ To make the Bebop flip, you have access to a `flip(direction)` function that req
 mBebopDrone.flip();
 ```
 
-The input to the flip function is defined with the `` enum.  Here are the possible choices:
+The input to the flip function is defined with the `ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_ENUM` enum.  Here are the possible choices:
 
- - FORWARD
- - BACKWARD
- - LEFT
- - RIGHT
+ - `ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_ENUM.ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_FRONT`
+ - `ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_ENUM.ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_BACK`
+ - `ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_ENUM.ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_LEFT`
+ - `ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_ENUM.ARCOMMANDS_ARDRONE3_ANIMATIONS_FLIP_DIRECTION_RIGHT`
 
 
 ### Relative Move ###
