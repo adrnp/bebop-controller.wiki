@@ -127,7 +127,7 @@ Basically these settings adjust how sensitive your joysticks are.
 
 ## Getting Logs ##
 
-Logs are explained [here](#https://github.com/adrnp/bebop-controller/wiki/Bebop-Controller-Logs).
+Logs are explained [here](https://github.com/adrnp/bebop-controller/wiki/Bebop-Controller-Logs).
 
 ## Android Tips and Tricks ##
 
