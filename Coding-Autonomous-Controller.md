@@ -1,5 +1,13 @@
 This file describes the API elements that you have access to and how to go about using those elements.
 
+To quickly navigate to parts of interest, here an outline of what is on this page:
+
+ - [Code Structure](#code-structure) - this discusses how the `AutonomousController.java` file you will be writing your code in is structured and explains where to write your code for autonomous control.
+ - [State API](#state-api) - this explains the different information you can query from the Bebop and how they can be used.
+ - [Control API](#control-api) - this explains the different control commands you have access to and defines the different inputs for the functions.
+ - [Examples](#putting-it-all-together) - this provides 2 more detailed examples of how you might control the Bebop to be able to acheive a specific world frame task.
+
+
 ## Code Structure ##
 
 The `AutonomousController.java` file is where you will be writing all your control code.  To give you a quick outline of how the code is structures, here is a depiction of when the various functions are called.
