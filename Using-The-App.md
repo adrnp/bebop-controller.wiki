@@ -97,11 +97,37 @@ Couple points to note for flying around:
 
 ## Settings Explained ##
 
-TODO: list the different settings that can be controlled from the app and what they do.  May just want to link from here to that pretty good guide on FreeFlight Pro.
+There are two different sets of settings you can control:
+
+ - [Bebop](#bebop-settings) - this controls the settings for the Bebop
+ - [Joystick](#joystick-settings) - this control the settings of the joysticks on the app for manual control
+
+### Bebop Settings ###
+
+Here is a short description for the settings you can change from this app for the Bebop:
+
+ - **Safety Hull:** toggle this depending on whether or not you have placed the safety hull thing on the Bebop.  This just lets the Bebop controller be aware of the presence (or lack there of) the hull to better adjust control inputs to the motors for better control.
+ - **Banked Turn:** this enables the banked turn mode of the Bebop.  It just means that as you put in yaw input in a turn, it will bank the Bebop slightly (like an aircraft) instead of doing everything in plane.  Not sure on the performance benefits, but probably looks pretty cool when enabled.
+ - **Max Altitude:** the maximum altitude that the Bebop will be allowed to go.  If you attempt to control the Bebop beyond this threshold, the Bebop's controller will not proceed.  The range of value is from 0 m to 150 m.
+ - **Max Distance:** the maximum distance from you that the Bebop will travel.  Much like max altitude, if you attempt to command the Bebop to go beyond this threshold, it will not proceed.  The range of value is from 0 m to 500 m.
+ - **Max Tilt:** the maximum angle that the Bebop will roll/pitch.  The higher this angle, the faster and more manueverable the Bebop will be, however the harder it will be to control precisely!  The range of value is from 0 to 30 degrees.
+ - **Max Tilt Speed:** the maximum rotation rate for the Bebop for roll/pitch.  Again, the higher this angle, the faster and more manueverable the Bebop will be, at the cost of ease of control.  The range of value is from 0 to 300 degrees/sec.
+ - **Max Vertical Speed:** the maximum vertical speed the Bebop will go.  Once again, the higher the value, the faster the Bebop will travel.  The only control that becomes trickier is climbing or decending, but you can always take your hand off the control and the Bebop will hold its altitude. The range of value is from 0 to 2.5 m/s.
+ - ""Max Rotation Speed:** the maximum speed that the Bebop will rotate for yaw control.  The range of value is from 0 to 200 degrees/sec.
+
+### Joystick Settings ###
+
+You can adjust the sensitivity of the joysticks in the app with the following settings.  Everything here is defined in percent of control (from 0 to 100%).  To explain what this means, let's quickly look at pitch control.  If you have the Bebop set to be able to have a max tilt of 30 degrees and set the control to 100%, this means that when you push the pitch all the way forward, the Bebop will use all of the 30 degrees of pitch to move the Bebop forward as fast as possible.  If you have the control to 50%, this means you will only ever really use about 15 degrees of pitch in the Bebop.
+
+Basically these settings adjust how sensitive your joysticks are.
+
+ - **Max Pitch/Roll:** the maximum control that will be used for pitch and roll.
+ - **Max Yaw Rate:** the maximum control that will be used for yaw control (rotation rate).
+ - **Max Throttle:** the maximum control that will be used for vertical speed.
 
 ## Getting Logs ##
 
-TODO: basically just link to the logs wiki page.
+Logs are explained [here](#https://github.com/adrnp/bebop-controller/wiki/Bebop-Controller-Logs).
 
 ## Android Tips and Tricks ##
 
