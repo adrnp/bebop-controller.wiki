@@ -75,7 +75,7 @@ Steps for connecting to the Bebop:
 1. Plug in the battery to the Bebop and make sure it is securely strapped in with the velcro strap.
 2. Power on the Bebop by pushing the button just below the battery next to the micro USB port on the back of the Bebop.  The Bebop will take a few seconds to go through an initialization procedure, during which time you should hear 4 beeps.
 3. Connect to the Bebop's wifi network (named with the following scheme `BebopDrone-A######`)
-4. Open the Bebop Controller App, at which point you should be presented with the intro screen from above in [Figure 1](#figure-1:-connection-screen)
+4. Open the Bebop Controller App, at which point you should be presented with the intro screen from above in *Figure 1*
 5. Click the name of the Bebop (same name as the wifi network)
 6. You're now connected!
 
@@ -85,7 +85,15 @@ To turn off the Bebop, simply single press the same button that was used to turn
 
 ## Flying Around ##
 
-TODO: simple and quick explanation of how to fly around.
+Couple points to note for flying around:
+
+ - To takeoff, simply hit the takeoff button.  None of the controls on the joysticks will work until the Bebop has taken off.  For takeoff, the Bebop will climb to 1m, or the max altitude if that has been set to less than 1 meter.
+ - In general, if you don't hit any controls, the Bebop will hold its position, even in a light breeze.
+ - To fly around at the same altitude, the right hand joysticks controls forward/backwards and left/right motion.
+ - To change altitude, the left hand joysticks controls altitude by going up and down.
+ - To rotate, the left hand joystick controls yaw, so moving that joystick left and right will rotate the Bebop left (ccw) and right (cw), respectively.
+ - To flip the drone, hit the flip button to get the 4 direction buttons.  Then select one of the directions and the Bebop will perform a flip.  Note, please make sure you at at high enough of an altitude and well below any obstacles to perform a flip, as the Bebop will both gain and lose altitude during the flip.
+ - To land, you can either bring the Bebop down manually (holding the down throttle) or by hitting th land button.
 
 ## Settings Explained ##
 
