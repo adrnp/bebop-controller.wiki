@@ -216,4 +216,6 @@ So to calculate the body frame motion, you would compute:
 
 where psi is the yaw angle.
 
+To learn more on rotation matrices, here is a [Wolfram Alpha link on rotation matrices](http://mathworld.wolfram.com/RotationMatrix.html)
+
 
