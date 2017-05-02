@@ -131,9 +131,7 @@ Logs are explained [here](#https://github.com/adrnp/bebop-controller/wiki/Bebop-
 
 ## Android Tips and Tricks ##
 
-TODO: add some information on how to navigate around Android
+For those of you who aren't too familiar with the Android interface, here are some guides that you may find useful, especially if the app misbehaves on you:
 
-Two big things to make sure to address:
+ - [How to force stop an app](http://www.wikihow.tech/Close-Apps-on-Android)
 
- - closing an app simply from the currently running app list
- - force stopping the app from the settings menu

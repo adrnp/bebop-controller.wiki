@@ -22,10 +22,13 @@ Here is a quick explanation of some of the elements of the Android Studio layout
 
 To install the App, follow these steps:
 
-1. Plug your phone into your computer and ensure that developer settings/USB debugging has been enabled (TODO: link to guide on how to do this for the different phones)
+1. Plug your phone into your computer and ensure that developer settings/USB debugging has been enabled
 2. Press the green play button in Android Studio
 3. Select your plugged in device on the popup and click next to install the app on your phone
 
 ## Additional Resources ##
 
-TODO: link to a bunch of the Android developer resources that are relevant and can potentially be useful.  Namely the resources that help better explain Android Studio, side loading apps, etc.
+Here is a list of resources you may find useful:
+
+ - [Android Studio Tutorial](https://developer.android.com/training/index.html)
+     + [Installing an App](https://developer.android.com/training/basics/firstapp/running-app.html)
