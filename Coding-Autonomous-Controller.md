@@ -4,7 +4,7 @@ This file describes the API elements that you have access to and how to go about
 
 The `AutonomousController.java` file is where you will be writing all your control code.  To give you a quick outline of how the code is structures, here is a depiction of when the various functions are called.
 
-[[code-architecture.png]]
+[[images/code-architecture.png]]
 
 Most importantly, we will be representing the Bebop itself with the variable `mBebopDrone`.  This is our connection to the drone and will be how we can command the Bebop and get state information from the Bebop.  For the functions you will be writing your code in, you can assume this variable has been initialized and is not `NULL`.
 
@@ -122,7 +122,7 @@ Just as quick reminder, remember there are 2 different frames of reference we wi
 
 Visually, here is a quick drawing of what the NE and xy frames can look like.
 
-[[frames.png]]
+[[images/frames.png]]
 
 
 
