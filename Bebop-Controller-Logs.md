@@ -22,23 +22,23 @@ If you are unable to plug in your phone to your computer and see the bebop log f
 
 1. Open the Android settings and find a setting either called `Storage` or `Storage and Apps`
 
-[[images/log-settings]]
+[[images/log-settings.png]]
 
 2. Scroll all the way down to `Explore`, and select that.  Note: on some phones you may have an added step of having to click of `Data` or `Storage` before seeing a screen like the one below with the `Explore` option.
 
-[[images/log-storage]]
+[[images/log-storage.png]]
 
 3. You should now see a bunch of folders.  Find the `bebop` folder and select it.
 
-[[images/log-folders]]
+[[images/log-folders.png]]
 
 4. Now you should see a list of all the bebop logs currently on your phone.  They are dated, and the most recent one will be all the way at the bottom.
 
-[[images/log-files]]
+[[images/log-files.png]]
 
 5. To share, **click and hold** the file you want to share until the top bar changes to something like what is shown below.  Then, simply hit the share icon and share with your prefered method.
 
-[[images/log-share]]
+[[images/log-share.png]]
 
 
 ## Converting Log Data ##
