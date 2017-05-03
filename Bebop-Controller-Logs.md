@@ -22,9 +22,9 @@ If you are unable to plug in your phone to your computer and see the bebop log f
 
 1. Open the Android settings and find a setting either called `Storage` or `Storage and Apps`
 
-<img src="images/log-settings.png" width="60">
+<img src="images/log-settings.png" width="200">
 
-![settings image](images/log-settings.png)<!-- .element height="50%" width="50%" -->
+![settings image](images/log-settings.png)<!-- .element width="100" -->
 
 2. Scroll all the way down to `Explore`, and select that.  Note: on some phones you may have an added step of having to click of `Data` or `Storage` before seeing a screen like the one below with the `Explore` option.
 
