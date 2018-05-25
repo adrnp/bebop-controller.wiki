@@ -1,6 +1,6 @@
 The following wiki is broken up in several different pieces focused on different elements you will be interacting with.
 
-The first set of these guides are probably the most helpful for the first problem set, while the second set of guides will definitely come in play for the second problem set.
+The first set of these guides are probably most helpful to familiarize yourself with the basic AA122N app, while the second set of guides will be needed for drone programming.
 
 The guides related to using the App and the Bebop:
 
