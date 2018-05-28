@@ -1,24 +1,24 @@
-This file describes the API elements that you have access to and how to go about using those elements.
+This file describes the API elements that you have access to and how to go about using those elements in creating an app for AA122N.
 
 To quickly navigate to parts of interest, here an outline of what is on this page:
 
  - [Code Structure](#code-structure) - this discusses how the `AutonomousController.java` file you will be writing your code in is structured and explains where to write your code for autonomous control.
- - [State API](#state-api) - this explains the different information you can query from the Bebop and how they can be used.
+ - [State API](#state-api) - this explains the different pieces of information you can query from the Bebop and how they can be used.
  - [Control API](#control-api) - this explains the different control commands you have access to and defines the different inputs for the functions.
- - [Examples](#putting-it-all-together) - this provides 2 more detailed examples of how you might control the Bebop to be able to acheive a specific world frame task.
+ - [Examples](#putting-it-all-together) - this provides two more detailed examples of how you might control the Bebop to be able to acheive a specific world frame task.
 
 
 ## Code Structure ##
 
-The `AutonomousController.java` file is where you will be writing all your control code.  To give you a quick outline of how the code is structures, here is a depiction of when the various functions are called.
+The `AutonomousController.java` file is where you will be writing all your control code.  To give you a quick outline of how the code is structured, here is a depiction of when the various functions are called.
 
 [[images/code-architecture.png]]
 
-Most importantly, we will be representing the Bebop itself with the variable `mBebopDrone`.  This is our connection to the drone and will be how we can command the Bebop and get state information from the Bebop.  For the functions you will be writing your code in, you can assume this variable has been initialized and is not `NULL`.
+Most importantly, we will be representing the Bebop itself with the variable `mBebopDrone`.  This is our connection to the drone and will be how we can command the Bebop and get state information from the Bebop.  For the functions you will be writing your code in, you can assume this variable has been properly initialized (in another area of the provided code) and is not `NULL`.
 
 When the start mission button is pressed, the code will trigger a call to `initialize()` and then will call `controlDrone()` to send the first command to the drone.
 
-For the rest of the time the mission is running, every time the Bebop alerts the App that it has completed the last command, `controlDrone()` will be called.
+For the rest of the time the mission is running, every time the Bebop alerts the app that it has completed the last command, `controlDrone()` will be called again.
 
 Once either the mission is finished or you stop the mission, the loop breaks and `controlDrone()` will no longer be called.
 
@@ -33,20 +33,20 @@ Below is a short explanation of the two different functions and what code you sh
 
 When the mission is started, this function is called (as depicted in the figure above).  This is where you should initialize any (global) variables you may need to access in the `controlDrone()` function.
 
-If you note in the example, you will see there is a global `wpIndex` variable to keep track of which command should be send to the Bebop next.  In order to ensure we always start at the beginning of the mission, you will note that the initialize function ensures that `wpIndex = 0;`.
+Note that, in the example, you will see there is a global `wpIndex` variable used to keep track of which command should be send to the Bebop during the current execution of the controlDrone() function.  In order to ensure we always start at the beginning of the mission, you will note that the initialize() function ensures that `wpIndex = 0;`.
 
-### Control Drone Function ###
+### Control Drone Function, controlDrone() ###
 
-This is the function that will be called every time the Bebop has completed a command, therefore this is the function in which you will be writing your control code.
+This is the function that will be called every time the Bebop has completed a command.  Therefore, this is the function in which you will be writing your control code.
 
-Below is a description of the different API elements you have access, and how to get the information to and from the `mBebopDrone` variable.
+Below is a description of the different API elements you have access to, and how to get the information to and from the `mBebopDrone` variable.
 
 
 ## State API ##
 
-For the assignments, you will primarily be needing the first 2 of the following states of the Bebop, however, in case you are curious to look at additional information, here are a collection of the different Bebop states you can access.
+For the assignment, you will primarily be needing the first 2 of the following states of the Bebop.  However, in case you are curious to look at additional information, here is a collection of the different Bebop states you can access.
 
-Note that for all state variables, they are constantly updating, therefore to get the most recent value, you will want to make sure you call the `mBebopDrone` functions in the `controlDrone()` function.
+Note that the values of all state variables are constantly changing as the drone flies around.  Therefore, to get the most recent value, you will want to make sure you call the appropriate `mBebopDrone` function in the `controlDrone()` function.
 
 ### Attitude ###
 
@@ -70,7 +70,7 @@ float height = mBebopDrone.getHeight();     // meters above the ground
 
 ### Position ###
 
-When the Bebop has GPS, you can also access the GPS position of the Bebop.  Note that when the Bebop does not have GPS, values will still be returned, but longitude and latitude will have values of 500.
+When the Bebop has GPS lock, you can also access the GPS position of the Bebop.  Note that when the Bebop does not have GPS, values will still be returned, but longitude and latitude will have values of 500.
 
 ```java
 Location position = mBebopDrone.getPosition();
@@ -79,7 +79,7 @@ double longitude = position.getLongitude(); // longitude in decimal degrees, 500
 double altitude = position.getAltitude();   // altitude above mean sea level in meters
 ```
 
-Position is returned as an Android Location type, and there are some additional actions that can be performed on the position, however, none should be required for any of the problem sets.  For those who are curious to find out more, here is a link to [Android's documentation on Location](https://developer.android.com/reference/android/location/Location.html).
+Position is returned as an Android Location type, and there are some additional actions that can be performed on the position, however, none should be required for any of the problem set.  For those who are curious to find out more, here is a link to [Android's documentation on Location](https://developer.android.com/reference/android/location/Location.html).
 
 
 ### Velocity ###
@@ -113,13 +113,11 @@ To check whether or not the Bebop has taken off, you can check the landed state 
 boolean isLanded = mBebopDrone.isLanded();
 ```
 
-If `isLanded` is `true`, then the Bebop is on the ground, otherwise, the Bebop is in the air.
-
-
+If `isLanded` is `true`, then the Bebop is on the ground, otherwise, when `isLanded` is `False` the Bebop is in the air.
 
 ## Control API ##
 
-There are two main controls that you will be using to interact with the Bebop: flip and relative motion.  Below is a description of each of the APIs and code snippets for how to use them.
+There are two main controls that you can use to interact with the Bebop in the AA122N app: flip and relative motion.  Below is a description of each of the APIs and code snippets for how to use them.
 
 ### Frames of Reference ###
 
@@ -152,7 +150,7 @@ The input to the flip function is defined with the `ARCOMMANDS_ARDRONE3_ANIMATIO
 
 ### Relative Move ###
 
-The main control you will be using with the Bebop is the command to be able to move the Bebop around.  Here is the function you have to execute motions:
+The main control you will be using with the Bebop is the command to be able to move the Bebop around, relative to its current position/orientation.  Here is the function you have to execute relative motions:
 
     mBebopDrone.relativeMove(dx, dy, dz, dpsi);
 
@@ -178,7 +176,7 @@ mBebopDrone.relativeMove(dx, dy, dz, dpsi);
 
 When coding your own controller, you will have to make decisions on how you want to move the Bebop based on its current orientation and height to acheive a desired end point.
 
-To demonstrate how all this goes together, here are two quick examples demonstrating how you could control the Bebop to achieve a speicifc world frame task.
+To demonstrate how all this goes together, here are two quick examples showing how you could control the Bebop to achieve a speicifc world frame task.
 
 For these examples, the goal will be to move 10 meters East.
 
@@ -188,7 +186,7 @@ For this first example, we will simply calculate how off we are in heading, and 
 
 ```java
 
-// need to get the current attitude - specifically are interested in the current yaw (heading) as that will adjust the final values.
+// need to get the current attitude - specifically, we are interested in the current yaw (heading) as that will adjust the final values.
 AttitudeVector attitude = mBebopDrone.getAttitude();
 float yaw = attitude.yaw;
 
@@ -218,7 +216,7 @@ float dy = (float) dEast*Math.cos(yawRad);
 mBebopDrone.relativeMove(dx, dy, 0, 0);
 ```
 
-Note that in this case the Bebop does not change its heading to point East, it simply translates Eastwards thanks to converting the world motion to a body frame motion.  This is one of the big benefits of multicopters - while there is a front by convention, it will happily move in any horiozntal direction with equal ease!
+Note that in this case the Bebop does not change its heading to point East, it simply translates Eastwards thanks to converting the world motion to a body frame motion.  This is one of the big benefits of multicopters - while there is a "front" by convention, it will happily move in any horiozntal direction with equal ease!
 
 One of the key pieces of information this example uses is the idea of a rotation matrix, to be able to rotate from the world frame into the body frame given a yaw angle.
 
@@ -235,5 +233,4 @@ So to calculate the body frame motion, you would compute:
 where psi is the yaw angle.
 
 To learn more on rotation matrices, here is a [Wolfram Alpha link on rotation matrices](http://mathworld.wolfram.com/RotationMatrix.html)
-
 
