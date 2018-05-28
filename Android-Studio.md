@@ -1,4 +1,4 @@
-Here is a brief outline of the different elements of Android Studio you will need to know.
+Here is a brief outline of the different elements of Android Studio that you will need to know.  Android Studio is the software program that allows you to develop Parrot drone apps, compile them, and installing the apps that you have created.
 
 This guide is broken down into 3 different sections:
 
@@ -16,13 +16,13 @@ Here is a quick explanation of some of the elements of the Android Studio layout
 
 1. This is an overview of the structure of the app and all the files contained.
 2. The file that you will need to edit for the autonomous controller.
-3. The play button to press to run and install your app on a phone.
+3. The play button to press to install and run your app on a phone or Android device.
 
 ## Installing the App ##
 
 To install the App, follow these steps:
 
-1. Plug your phone into your computer and ensure that developer settings/USB debugging has been enabled
+1. Plug your phone/device into your computer and ensure that developer settings/USB debugging has been enabled
 2. Press the green play button in Android Studio
 3. Select your plugged in device on the popup and click next to install the app on your phone
 
