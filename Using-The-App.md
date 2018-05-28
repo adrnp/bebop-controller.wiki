@@ -1,6 +1,6 @@
-This page will explain the UI of the app and how to connect with and control the drone.
+This page explains the UI of the app and how to connect to the drone and control it.
 
-Should also show and explain the steps for how to download the logs - can also link to the bebop controller logs wiki page from here.
+//Note: Should also show and explain the steps for how to download the logs - can also link to the bebop controller logs wiki page from here.
 
 Outline of the page:
 
